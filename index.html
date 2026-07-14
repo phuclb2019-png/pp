@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biệt Đội Giải Cứu - Đồng hành cùng Tít và Minh</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Patrick Hand for a playful educational look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Patrick+Hand&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    .font-handwritten {
+      font-family: 'Patrick+Hand', 'Patrick Hand', cursive;
+    }
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Blackboard style */
+    .blackboard {
+      background-color: #143d30;
+      background-image: radial-gradient(#1e5946 15%, transparent 20%), radial-gradient(#154536 15%, transparent 20%);
+      background-size: 4px 4px;
+      border: 12px solid #5c4033;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .chalk-text {
+      color: #f3f4f6;
+      text-shadow: 0px 0px 4px rgba(255, 255, 255, 0.4), 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+    .chalk-line {
+      border-color: rgba(243, 244, 246, 0.4);
+    }
+    /* Animations */
+    @keyframes wind {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+      50% { transform: translate(100px, -20px) rotate(15deg); opacity: 0.7; }
+      100% { transform: translate(250px, -10px) rotate(30deg); opacity: 0; }
+    }
+    .animate-wind {
+      animation: wind 2.5s infinite linear;
+    }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen text-slate-800 pb-12">
+
+  <!-- TOP HEADER BANNER -->
+  <header class="bg-gradient-to-r from-teal-600 via-emerald-600 to-green-600 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+      <div class="flex items-center space-x-3 mb-3 md:mb-0">
+        <!-- SVG Book/Shield Logo -->
+        <svg class="w-10 h-10 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold font-display tracking-wide">BIỆT ĐỘI GIẢI CỨU</h1>
+          <p class="text-xs text-teal-100 font-medium">ĐỒNG HÀNH CÙNG TÍT VÀ MINH • TOÁN LỚP 6</p>
+        </div>
+      </div>
+      <div class="flex space-x-2">
+        <button id="btn-home" onclick="switchTab('tab-intro')" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center shadow-sm">
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Màn Hình Chính
+        </button>
+        <button id="btn-play" onclick="startPlayMode()" class="bg-yellow-400 hover:bg-yellow-500 text-teal-950 px-4 py-2 rounded-lg font-bold transition text-sm flex items-center shadow-sm">
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Bắt Đầu Chơi!
+        </button>
+        <button id="btn-teacher" onclick="switchTab('tab-teacher')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center">
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          Tài Liệu Giáo Viên
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 mt-8">
+
+    <!-- TAB 1: INTRO & STORY -->
+    <section id="tab-intro" class="tab-content transition-all duration-300">
+      <!-- Story Card -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-100 mb-8">
+        <div class="p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 bg-gradient-to-b from-emerald-50/50 to-white">
+          <!-- Left side: Illustration -->
+          <div class="w-full lg:w-2/5 flex flex-col items-center text-center">
+            <div class="relative">
+              <!-- Cute Grandpa Avatar in SVG -->
+              <svg class="w-48 h-48 mx-auto" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="90" fill="#E2F0D9"/>
+                <!-- Hair -->
+                <path d="M50 110C40 80 50 50 100 50C150 50 160 80 150 110" stroke="#94A3B8" stroke-width="12" stroke-linecap="round"/>
+                <!-- Face -->
+                <circle cx="100" cy="105" r="45" fill="#FDBA74"/>
+                <!-- Glasses -->
+                <circle cx="85" cy="100" r="14" stroke="#475569" stroke-width="4" fill="none"/>
+                <circle cx="115" cy="100" r="14" stroke="#475569" stroke-width="4" fill="none"/>
+                <line x1="99" y1="100" x2="101" y2="100" stroke="#475569" stroke-width="4"/>
+                <!-- Beard/Mustache -->
+                <path d="M75 125C75 145 125 145 125 125" fill="#E2E8F0"/>
+                <path d="M85 122C90 128 110 128 115 122" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                <!-- Eyes -->
+                <circle cx="85" cy="100" r="3" fill="#1E293B"/>
+                <circle cx="115" cy="100" r="3" fill="#1E293B"/>
+                <!-- Cheerful eyebrows -->
+                <path d="M75 80C80 75 92 78 92 82" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M125 80C120 75 108 78 108 82" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                <!-- Teacher's hat -->
+                <path d="M60 55 L100 25 L140 55 L100 85 Z" fill="#1E3A8A"/>
+                <rect x="96" y="45" width="8" height="40" fill="#FFD700" opacity="0.3"/>
+              </svg>
+              <!-- Animated Wind particles around grandpa -->
+              <div class="absolute inset-0 pointer-events-none">
+                <span class="absolute text-3xl opacity-30 animate-wind left-4 top-12">🍃</span>
+                <span class="absolute text-4xl opacity-20 animate-wind left-12 top-2" style="animation-delay: 1s;">🌀</span>
+              </div>
+            </div>
+            <div class="mt-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Ông của Tít & Minh</div>
+          </div>
+          
+          <!-- Right side: Dialog bubble and Story -->
+          <div class="w-full lg:w-3/5">
+            <h3 class="text-2xl font-bold text-teal-800 font-display mb-3">Cơn Gió Lốc Bí Ẩn!</h3>
+            <div class="relative bg-teal-50 border-2 border-teal-200 rounded-2xl p-5 mb-4 shadow-sm">
+              <!-- Chat tail -->
+              <div class="absolute -left-3 top-10 w-6 h-6 bg-teal-50 border-b-2 border-l-2 border-teal-200 rotate-45 hidden lg:block"></div>
+              
+              <p class="text-teal-950 font-medium italic text-lg leading-relaxed">
+                "Chào các cháu! Ông đang chấm điểm phần thi tính nhanh của hai anh em Tít và Minh trên chiếc bảng gỗ ngoài sân. Nhưng chẳng may, một cơn gió lốc nghịch ngợm đã vừa tràn qua và làm lu mờ đi các con số quan trọng trên bảng mất rồi! 
+                <br><br>
+                Bây giờ, các cháu hãy đóng vai là các <strong>Trợ thủ nhí của Biệt đội giải cứu</strong> để phục hồi bài toán, giúp ông kiểm tra xem kết quả chính xác trên bảng là bao nhiêu nhé!"
+              </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-3">
+              <button onclick="startPlayMode()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl transition shadow-md hover:scale-105 transform">
+                🎯 Sẵn sàng! Vào chơi ngay
+              </button>
+              <button onclick="switchTab('tab-rules')" class="bg-white hover:bg-slate-50 text-slate-700 font-semibold px-6 py-3 rounded-xl border border-slate-200 transition">
+                📖 Xem Luật chơi chi tiết
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Summary of Objectives -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-start space-x-4">
+          <div class="p-3 bg-red-100 text-red-600 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-800 mb-1">Cộng Hai Số Nguyên Âm</h4>
+            <p class="text-sm text-slate-500">Giúp thành thạo phép cộng các số âm nhanh chóng và chính xác tuyệt đối (Bài 3.9).</p>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-start space-x-4">
+          <div class="p-3 bg-blue-100 text-blue-600 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-800 mb-1">Cặp Số Đối Nhau</h4>
+            <p class="text-sm text-slate-500">Tìm kiếm, xác định và biểu diễn trực quan các cặp số đối nhau trên trục số (Bài 3.11).</p>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-start space-x-4">
+          <div class="p-3 bg-yellow-100 text-yellow-600 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-800 mb-1">Tinh Thần Tiếp Sức</h4>
+            <p class="text-sm text-slate-500">Học sinh chia thành các Biệt đội gồm 5 thành viên để phối hợp giải đề tiếp sức cực hấp dẫn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RULES AND INSTRUCTIONS -->
+    <section id="tab-rules" class="tab-content hidden transition-all duration-300">
+      <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-slate-100">
+        <h3 class="text-2xl font-bold text-slate-800 font-display mb-6 border-b pb-3">Thể Lệ Trò Chơi Tiếp Sức</h3>
+        
+        <div class="space-y-6">
+          <div class="flex items-start space-x-4">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">1</span>
+            <div>
+              <h4 class="font-bold text-lg text-slate-800">Chia Đội & Chuẩn Bị</h4>
+              <p class="text-slate-600 mt-1">Lớp được chia thành <strong>3 đội tương ứng với 3 dãy bàn học</strong>. Trên bảng sẽ treo 3 phiếu nhiệm vụ có cấu trúc tương đương. Mỗi đội chọn ra một "Biệt đội giải cứu" gồm 5 thành viên xếp hàng dọc.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">2</span>
+            <div>
+              <h4 class="font-bold text-lg text-slate-800">Cơ Chế Thi Tiếp Sức</h4>
+              <p class="text-slate-600 mt-1">Khi có hiệu lệnh, thành viên 1 chạy lên bảng thực hiện Nhiệm vụ 1, sau đó truyền phấn (hoặc lượt chơi) cho thành viên tiếp theo. Cứ thế cho đến thành viên thứ 5.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">3</span>
+            <div>
+              <h4 class="font-bold text-lg text-slate-800">Nhiệm Vụ Của Từng Thành Viên</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mt-3">
+                <div class="bg-amber-50 p-3 rounded-lg text-center border border-amber-100">
+                  <div class="text-xs font-bold text-amber-600 uppercase">Thành viên 1</div>
+                  <div class="text-sm font-semibold text-slate-700 mt-1">Tính tổng số âm 1</div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-lg text-center border border-amber-100">
+                  <div class="text-xs font-bold text-amber-600 uppercase">Thành viên 2</div>
+                  <div class="text-sm font-semibold text-slate-700 mt-1">Tính tổng số âm 2</div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-lg text-center border border-amber-100">
+                  <div class="text-xs font-bold text-amber-600 uppercase">Thành viên 3</div>
+                  <div class="text-sm font-semibold text-slate-700 mt-1">Tìm số đối</div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-lg text-center border border-amber-100">
+                  <div class="text-xs font-bold text-amber-600 uppercase">Thành viên 4</div>
+                  <div class="text-sm font-semibold text-slate-700 mt-1">Vẽ số đối lên trục</div>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-lg text-center border border-amber-100">
+                  <div class="text-xs font-bold text-amber-600 uppercase">Thành viên 5</div>
+                  <div class="text-sm font-semibold text-slate-700 mt-1">Tổng hai số đối</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">4</span>
+            <div>
+              <h4 class="font-bold text-lg text-slate-800">Quy Tắc Xác Định Thắng Cuộc</h4>
+              <p class="text-slate-600 mt-1">Đội chiến thắng là đội <strong>hoàn thành chính xác toàn bộ 5 nhiệm vụ đầu tiên</strong>. Trong trường hợp có nhiều đội cùng làm đúng, đội nào hoàn thành trong thời gian nhanh nhất sẽ giành cúp vô địch!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t flex justify-end">
+          <button onclick="startPlayMode()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-3 rounded-xl shadow-md transition transform hover:scale-105">
+            BẮT ĐẦU THI ĐẤU NGAY!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GAME BOARD (INTERACTIVE RELAY PLAY) -->
+    <section id="tab-play" class="tab-content hidden transition-all duration-300">
+      
+      <!-- Team Selector / Session Setup Screen -->
+      <div id="game-setup" class="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
+        <h3 class="text-2xl font-bold text-slate-800 font-display text-center mb-2">CHỌN ĐỘI THI ĐẤU</h3>
+        <p class="text-slate-500 text-center mb-8">Các biệt đội nhỏ hãy lựa chọn dãy bàn tương ứng của mình để bắt đầu hành trình giải cứu!</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- TEAM 1 CARD -->
+          <div class="border-2 border-red-100 rounded-2xl p-6 text-center hover:shadow-xl transition-all hover:border-red-300 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-black font-display">1</span>
+              </div>
+              <h4 class="font-bold text-xl text-slate-800 font-display mb-2">ĐỘI 1</h4>
+              <p class="text-sm text-slate-500 mb-6">Phù hợp cho dãy bàn phía cửa sổ. Câu hỏi gồm có số đối của 4.</p>
+            </div>
+            <button onclick="selectTeam(1)" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl transition">
+              Ứng Tuyển Đội 1 ➔
+            </button>
+          </div>
+
+          <!-- TEAM 2 CARD -->
+          <div class="border-2 border-indigo-100 rounded-2xl p-6 text-center hover:shadow-xl transition-all hover:border-indigo-300 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-black font-display">2</span>
+              </div>
+              <h4 class="font-bold text-xl text-slate-800 font-display mb-2">ĐỘI 2</h4>
+              <p class="text-sm text-slate-500 mb-6">Phù hợp cho dãy bàn ở giữa. Câu hỏi gồm có số đối của -3.</p>
+            </div>
+            <button onclick="selectTeam(2)" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 rounded-xl transition">
+              Ứng Tuyển Đội 2 ➔
+            </button>
+          </div>
+
+          <!-- TEAM 3 CARD -->
+          <div class="border-2 border-emerald-100 rounded-2xl p-6 text-center hover:shadow-xl transition-all hover:border-emerald-300 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-black font-display">3</span>
+              </div>
+              <h4 class="font-bold text-xl text-slate-800 font-display mb-2">ĐỘI 3</h4>
+              <p class="text-sm text-slate-500 mb-6">Phù hợp cho dãy bàn phía tường trang trí. Câu hỏi gồm có số đối của 5.</p>
+            </div>
+            <button onclick="selectTeam(3)" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl transition">
+              Ứng Tuyển Đội 3 ➔
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t flex flex-col sm:flex-row items-center justify-between bg-slate-50 -mx-6 -mb-6 p-6 rounded-b-2xl">
+          <div class="text-sm text-slate-500 mb-4 sm:mb-0">
+            💡 Bạn có muốn mô phỏng đồng thời cả 3 đội cùng lúc? Sử dụng chế độ thi tại lớp của Giáo viên.
+          </div>
+          <button onclick="switchTab('tab-teacher')" class="text-teal-600 hover:text-teal-800 font-bold text-sm">
+            Tới công cụ của Giáo viên ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTIVE GAMEPLAY -->
+      <div id="game-active" class="hidden">
+        
+        <!-- Status Bar -->
+        <div class="bg-white rounded-xl shadow-md p-4 mb-6 flex flex-wrap items-center justify-between border border-slate-100">
+          <div class="flex items-center space-x-3">
+            <div id="team-badge" class="px-4 py-1.5 rounded-full text-white font-bold text-sm">
+              ĐỘI 1
+            </div>
+            <span class="text-slate-300">|</span>
+            <div class="flex items-center space-x-1.5">
+              <span class="text-slate-400 text-xs uppercase font-semibold">Thành viên:</span>
+              <span id="member-badge" class="font-bold text-slate-800 bg-amber-100 px-3 py-0.5 rounded-md text-sm">
+                1/5 (Tính tổng 1)
+              </span>
+            </div>
+          </div>
+          
+          <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+            <!-- Timer Display -->
+            <div class="flex items-center space-x-2 bg-slate-100 px-4 py-1.5 rounded-lg">
+              <svg class="w-5 h-5 text-slate-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span id="game-timer" class="font-mono font-bold text-slate-700 text-lg">00:00</span>
+            </div>
+            
+            <button onclick="quitGame()" class="text-red-500 hover:text-red-700 font-semibold text-sm">
+              Thoát thi đấu
+            </button>
+          </div>
+        </div>
+
+        <!-- The Blackboard Play Area -->
+        <div class="blackboard rounded-3xl p-6 md:p-10 mb-8 relative overflow-hidden">
+          
+          <!-- Chalk Dust effect & wind icon overlay -->
+          <div class="absolute right-4 top-4 opacity-15">
+            <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+            </svg>
+          </div>
+
+          <!-- Step Progression Indicator -->
+          <div class="flex justify-between items-center mb-8 max-w-xl mx-auto relative">
+            <div class="absolute h-0.5 bg-dashed chalk-line left-0 right-0 top-1/2 -translate-y-1/2 z-0"></div>
+            <!-- Node 1 -->
+            <div id="node-1" class="w-10 h-10 rounded-full border-2 border-white bg-teal-800 text-white flex items-center justify-center font-bold z-10 transition-all">1</div>
+            <!-- Node 2 -->
+            <div id="node-2" class="w-10 h-10 rounded-full border-2 border-white bg-teal-950 text-slate-400 flex items-center justify-center font-bold z-10 transition-all">2</div>
+            <!-- Node 3 -->
+            <div id="node-3" class="w-10 h-10 rounded-full border-2 border-white bg-teal-950 text-slate-400 flex items-center justify-center font-bold z-10 transition-all">3</div>
+            <!-- Node 4 -->
+            <div id="node-4" class="w-10 h-10 rounded-full border-2 border-white bg-teal-950 text-slate-400 flex items-center justify-center font-bold z-10 transition-all">4</div>
+            <!-- Node 5 -->
+            <div id="node-5" class="w-10 h-10 rounded-full border-2 border-white bg-teal-950 text-slate-400 flex items-center justify-center font-bold z-10 transition-all">5</div>
+          </div>
+
+          <!-- TASK INTERFACE BOX -->
+          <div class="max-w-3xl mx-auto text-center py-6">
+            
+            <div id="member-prompt" class="font-handwritten text-yellow-200 text-2xl md:text-3xl mb-8 leading-relaxed">
+              Thành viên 1, hãy sẵn sàng!
+            </div>
+
+            <!-- Question & Input Area -->
+            <div class="bg-black/20 rounded-2xl p-6 md:p-8 border border-white/10 mb-8 inline-block w-full">
+              
+              <!-- Math Expression Display -->
+              <div id="task-question" class="text-4xl md:text-5xl font-mono chalk-text tracking-wider font-bold mb-8">
+                (-7) + (-2) = ?
+              </div>
+
+              <!-- Input form for calculation tasks -->
+              <div id="input-container-calc" class="flex flex-col items-center justify-center">
+                <div class="flex items-center space-x-3 max-w-xs w-full">
+                  <span class="text-2xl text-white font-mono font-bold">=</span>
+                  <input type="number" id="calc-answer" placeholder="Nhập kết quả..." 
+                    class="w-full bg-teal-900 border-2 border-dashed border-white/50 rounded-xl px-4 py-3 text-2xl font-mono text-center text-yellow-100 placeholder-white/30 focus:outline-none focus:border-yellow-300 focus:ring-1 focus:ring-yellow-300">
+                </div>
+                <p class="text-xs text-white/60 mt-3 italic">💡 Lưu ý: Nhớ thêm dấu "-" nếu kết quả của phép tính là số nguyên âm!</p>
+              </div>
+
+              <!-- Input form for "Plotting on Number Line" (Member 4) -->
+              <div id="input-container-plot" class="hidden">
+                <p class="text-white text-base mb-6 font-medium">Bấm trực tiếp vào điểm chính xác trên Trục số dưới đây để cắm cờ:</p>
+                
+                <!-- Interactive SVG Number Line -->
+                <div class="w-full overflow-x-auto bg-black/30 rounded-xl p-4">
+                  <svg id="interactive-numberline-svg" class="w-full min-w-[500px]" height="120" viewBox="0 0 600 120" fill="none">
+                    <!-- Base axis line -->
+                    <line x1="30" y1="60" x2="570" y2="60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M570 55 L580 60 L570 65 Z" fill="#ffffff"/>
+                    <text x="580" y="80" fill="#ffffff" font-size="12" font-family="monospace">x</text>
+                    
+                    <!-- Tick marks generated dynamically in JS -->
+                    <g id="svg-ticks"></g>
+                    
+                    <!-- Selected flag indicator -->
+                    <g id="svg-flag" class="hidden" transform="translate(300, 60)">
+                      <line x1="0" y1="0" x2="0" y2="-35" stroke="#facc15" stroke-width="2"/>
+                      <polygon points="0,-35 20,-25 0,-15" fill="#facc15"/>
+                      <circle cx="0" cy="0" r="6" fill="#facc15" class="animate-ping"/>
+                      <circle cx="0" cy="0" r="5" fill="#ca8a04"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="mt-4 text-yellow-300 font-bold" id="plot-feedback">Chưa chọn vị trí</div>
+              </div>
+
+            </div>
+
+            <!-- Error visual feedback message box (instead of browser alert) -->
+            <div id="error-toast" class="hidden max-w-md mx-auto mb-6 bg-red-900/80 border border-red-500 rounded-xl p-4 text-red-100 flex items-center space-x-3">
+              <svg class="w-6 h-6 flex-shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              </svg>
+              <div class="text-left text-sm" id="error-toast-text">
+                Kết quả chưa chính xác! Xin mời kiểm tra lại cách tính của bạn nhé.
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-center space-x-4">
+              <button onclick="submitTask()" class="bg-yellow-400 hover:bg-yellow-500 text-teal-950 font-black px-10 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 tracking-wide text-lg">
+                Nộp Bài & Chuyền Phấn! ➔
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Hint or Pedagogical Scaffold Card -->
+        <div class="bg-white rounded-xl shadow-md p-6 border border-slate-100">
+          <h4 class="font-bold text-slate-800 flex items-center mb-3">
+            <span class="mr-2 text-xl">💡</span> Gợi ý cứu trợ từ Ông:
+          </h4>
+          <p id="helper-text" class="text-slate-600 text-sm leading-relaxed">
+            Muốn cộng hai số nguyên âm, ta cộng hai phần số tự nhiên của chúng rồi đặt dấu trừ đằng trước kết quả. Ví dụ: (-3) + (-5) = - (3 + 5) = -8.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RESULTS & SUMMARY BOARD (CONGRATULATIONS) -->
+      <div id="game-results" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100 text-center max-w-2xl mx-auto">
+        
+        <!-- Trophy Graphic -->
+        <div class="relative w-32 h-32 mx-auto mb-6">
+          <svg class="w-full h-full text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+          </svg>
+          <span class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 text-4xl animate-bounce">🏆</span>
+        </div>
+
+        <h3 class="text-3xl font-extrabold text-slate-800 font-display mb-2">GIẢI CỨU THÀNH CÔNG!</h3>
+        <p class="text-slate-500 mb-6" id="victory-subtitle">Biệt đội xuất sắc đã khôi phục lại các con số trên bảng cho Ông!</p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div class="text-xs text-slate-400 font-semibold uppercase">Đội thi đấu</div>
+            <div class="text-2xl font-bold text-slate-700 mt-1" id="res-team-name">ĐỘI 1</div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div class="text-xs text-slate-400 font-semibold uppercase">Tổng Thời Gian</div>
+            <div class="text-2xl font-bold text-teal-600 font-mono mt-1" id="res-time">00:45</div>
+          </div>
+        </div>
+
+        <!-- Certificate of Honor -->
+        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-dashed border-amber-300 rounded-2xl p-6 mb-8 text-left max-w-md mx-auto">
+          <h4 class="font-bold text-amber-800 text-center mb-3 flex items-center justify-center">
+            🎖️ BẰNG KHEN TRỢ THỦ NHÍ 🎖️
+          </h4>
+          <p class="text-slate-700 text-sm leading-relaxed italic text-center">
+            "Chứng nhận Biệt đội nhỏ đã phát huy tối đa tinh thần đồng đội, làm chủ xuất sắc kỹ năng Cộng hai số nguyên âm và tìm Số đối trên Trục số!"
+          </p>
+          <div class="text-right text-xs text-slate-400 mt-4 font-semibold">— Ông của Tít & Minh</div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <button onclick="startPlayMode()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl transition">
+            🎮 Chơi lại đội khác
+          </button>
+          <button onclick="switchTab('tab-teacher')" class="bg-white hover:bg-slate-50 text-slate-700 font-semibold px-6 py-3 rounded-xl border border-slate-200 transition">
+            📋 Xem Đáp án & Học lý thuyết
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 4: TEACHER TOOLKIT (PEDAGOGICAL & DOCUMENTATION) -->
+    <section id="tab-teacher" class="tab-content hidden transition-all duration-300">
+      
+      <!-- Teacher Header -->
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-center justify-between">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-2xl font-bold text-teal-900 font-display mb-1">Góc Giáo Viên & Tài Liệu</h3>
+          <p class="text-sm text-teal-700">Tài liệu tham khảo, phiếu in nhiệm vụ học tập trên lớp và đáp án chính thức cho trò chơi tiếp sức.</p>
+        </div>
+        <button onclick="window.print()" class="bg-white hover:bg-slate-50 text-teal-800 font-bold px-5 py-2.5 rounded-xl shadow-sm border border-slate-200 flex items-center transition">
+          <svg class="w-5 h-5 mr-2 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          In Trang Này (PDF)
+        </button>
+      </div>
+
+      <!-- Core Pedagogical Review -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        
+        <!-- Concept 1: Adding negative integers -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+          <div class="flex items-center space-x-3 mb-4">
+            <span class="text-2xl">📕</span>
+            <h4 class="font-bold text-lg text-slate-800">Cộng hai số nguyên âm (Bài 3.9)</h4>
+          </div>
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            Muốn cộng hai số nguyên âm, ta cộng phần số tự nhiên (hay giá trị tuyệt đối) của chúng rồi đặt dấu trừ trước kết quả:
+          </p>
+          <div class="bg-amber-50 rounded-xl p-4 text-center font-mono font-bold text-amber-900 border border-amber-100 text-lg mb-4">
+            (-a) + (-b) = - (a + b) <span class="text-sm block text-amber-700 font-sans mt-1">với a, b là các số nguyên dương</span>
+          </div>
+          <h5 class="font-bold text-sm text-slate-700 mb-2">💡 Cách giải thích trực quan bằng trục số:</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Khi thực hiện phép tính <span class="font-semibold text-slate-700">(-3) + (-2)</span>: Ta bắt đầu từ điểm <span class="font-semibold text-slate-700">-3</span> trên trục số, sau đó di chuyển thêm <span class="font-semibold text-slate-700">2 đơn vị</span> sang phía bên trái. Kết quả dừng lại ở <span class="font-semibold text-slate-700">-5</span>.
+          </p>
+        </div>
+
+        <!-- Concept 2: Opposite numbers -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+          <div class="flex items-center space-x-3 mb-4">
+            <span class="text-2xl">📘</span>
+            <h4 class="font-bold text-lg text-slate-800">Cặp số đối nhau trên trục số (Bài 3.11)</h4>
+          </div>
+          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            Hai số nguyên đối nhau nếu chúng cách đều điểm gốc 0 và nằm về hai phía khác nhau trên trục số:
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2 mb-4">
+            <li>Số đối của số nguyên dương <span class="font-semibold text-emerald-600">a</span> là số nguyên âm <span class="font-semibold text-red-600">-a</span>.</li>
+            <li>Số đối của số nguyên âm <span class="font-semibold text-red-600">-a</span> là số nguyên dương <span class="font-semibold text-emerald-600">a</span>.</li>
+            <li>Số đối của số <span class="font-semibold text-slate-600">0</span> chính là số <span class="font-semibold text-slate-600">0</span>.</li>
+            <li><span class="font-semibold">Tổng của hai số đối luôn luôn bằng 0</span>: $a + (-a) = 0$.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Official Answer Key Table -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100 mb-8 overflow-x-auto">
+        <h4 class="font-bold text-lg text-slate-800 mb-4 flex items-center">
+          <span class="mr-2">🔑</span> Bảng Đáp Án Chi Tiết Cho 3 Đội
+        </h4>
+        
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200">
+              <th class="py-3 px-4 font-semibold text-slate-600 text-sm w-1/5">Nhiệm vụ / Thành viên</th>
+              <th class="py-3 px-4 font-semibold text-red-600 text-sm w-1/4">ĐỘI 1</th>
+              <th class="py-3 px-4 font-semibold text-indigo-600 text-sm w-1/4">ĐỘI 2</th>
+              <th class="py-3 px-4 font-semibold text-emerald-600 text-sm w-1/4">ĐỘI 3</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-sm">
+            <tr>
+              <td class="py-3 px-4 font-medium text-slate-800 bg-slate-50/50">Thành viên 1<br><span class="text-xs text-slate-400">Tính tổng 1</span></td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-7) + (-2) = <strong class="text-red-600">-9</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (7 + 2)</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-8) + (-5) = <strong class="text-indigo-600">-13</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (8 + 5)</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-6) + (-15) = <strong class="text-emerald-600">-21</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (6 + 15)</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-slate-800 bg-slate-50/50">Thành viên 2<br><span class="text-xs text-slate-400">Tính tổng 2</span></td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-11) + (-7) = <strong class="text-red-600">-18</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (11 + 7)</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-12) + (-48) = <strong class="text-indigo-600">-60</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (12 + 48)</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-28) + (-37) = <strong class="text-emerald-600">-65</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">= - (28 + 37)</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-slate-800 bg-slate-50/50">Thành viên 3<br><span class="text-xs text-slate-400">Tìm số đối</span></td>
+              <td class="py-3 px-4 text-slate-700">
+                Số đối của <span class="font-semibold">4</span> là:<br><strong class="text-red-600 font-mono">-4</strong>
+              </td>
+              <td class="py-3 px-4 text-slate-700">
+                Số đối của <span class="font-semibold">-3</span> là:<br><strong class="text-indigo-600 font-mono">3</strong>
+              </td>
+              <td class="py-3 px-4 text-slate-700">
+                Số đối của <span class="font-semibold">5</span> là:<br><strong class="text-emerald-600 font-mono">-5</strong>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-slate-800 bg-slate-50/50">Thành viên 4<br><span class="text-xs text-slate-400">Vẽ trục số</span></td>
+              <td class="py-3 px-4 text-slate-700">
+                Biểu diễn điểm <strong class="text-red-600">-4</strong> lên trục số (ở bên trái điểm 0, cách 0 bốn vạch chia).
+              </td>
+              <td class="py-3 px-4 text-slate-700">
+                Biểu diễn điểm <strong class="text-indigo-600">3</strong> lên trục số (ở bên phải điểm 0, cách 0 ba vạch chia).
+              </td>
+              <td class="py-3 px-4 text-slate-700">
+                Biểu diễn điểm <strong class="text-emerald-600">-5</strong> lên trục số (ở bên trái điểm 0, cách 0 năm vạch chia).
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-slate-800 bg-slate-50/50">Thành viên 5<br><span class="text-xs text-slate-400">Nhận xét tổng</span></td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">4 + (-4) = <strong class="text-red-600">0</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">Tổng hai số đối luôn bằng 0.</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">(-3) + 3 = <strong class="text-indigo-600">0</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">Tổng hai số đối luôn bằng 0.</span>
+              </td>
+              <td class="py-3 px-4">
+                <span class="font-mono font-semibold">5 + (-5) = <strong class="text-emerald-600">0</strong></span>
+                <span class="block text-xs text-slate-400 mt-1">Tổng hai số đối luôn bằng 0.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Printable Task Card Creator -->
+      <div class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+        <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center">
+          <span class="mr-2">🖨️</span> In Phiếu Bài Tập Phát Cho Học Sinh
+        </h4>
+        <p class="text-sm text-slate-500 mb-6">Bạn có thể cắt các thẻ bài tập này ra để phát trực tiếp cho 3 hàng dọc (3 đội) trong lớp học thực tế.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Printable card team 1 -->
+          <div class="border-2 border-dashed border-red-300 rounded-xl p-4 bg-red-50/30">
+            <div class="text-center font-bold text-red-700 border-b border-red-200 pb-2 mb-3">PHIẾU NHIỆM VỤ - ĐỘI 1</div>
+            <ol class="space-y-4 text-xs text-slate-700">
+              <li><strong class="text-slate-900">Thành viên 1:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-7) + (-2) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 2:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-11) + (-7) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 3:</strong> Tìm số đối của số <span class="font-bold text-slate-900">4</span>: <br><span class="text-slate-500">Số đối là: ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 4:</strong> Hãy vẽ một điểm biểu diễn số đối của <span class="font-bold text-slate-900">4</span> lên trục số của đội mình trên bảng.</li>
+              <li><strong class="text-slate-900">Thành viên 5:</strong> Tính tổng của hai số đối ở trên: <br><span class="font-mono text-sm font-semibold">4 + (......) = ......</span></li>
+            </ol>
+          </div>
+
+          <!-- Printable card team 2 -->
+          <div class="border-2 border-dashed border-indigo-300 rounded-xl p-4 bg-indigo-50/30">
+            <div class="text-center font-bold text-indigo-700 border-b border-indigo-200 pb-2 mb-3">PHIẾU NHIỆM VỤ - ĐỘI 2</div>
+            <ol class="space-y-4 text-xs text-slate-700">
+              <li><strong class="text-slate-900">Thành viên 1:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-8) + (-5) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 2:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-12) + (-48) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 3:</strong> Tìm số đối của số <span class="font-bold text-slate-900">-3</span>: <br><span class="text-slate-500">Số đối là: ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 4:</strong> Hãy vẽ một điểm biểu diễn số đối của <span class="font-bold text-slate-900">-3</span> lên trục số của đội mình trên bảng.</li>
+              <li><strong class="text-slate-900">Thành viên 5:</strong> Tính tổng của hai số đối ở trên: <br><span class="font-mono text-sm font-semibold">(-3) + (......) = ......</span></li>
+            </ol>
+          </div>
+
+          <!-- Printable card team 3 -->
+          <div class="border-2 border-dashed border-emerald-300 rounded-xl p-4 bg-emerald-50/30">
+            <div class="text-center font-bold text-emerald-700 border-b border-emerald-200 pb-2 mb-3">PHIẾU NHIỆM VỤ - ĐỘI 3</div>
+            <ol class="space-y-4 text-xs text-slate-700">
+              <li><strong class="text-slate-900">Thành viên 1:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-6) + (-15) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 2:</strong> Tính tổng phép tính sau: <br><span class="font-mono text-sm font-semibold">(-28) + (-37) = ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 3:</strong> Tìm số đối của số <span class="font-bold text-slate-900">5</span>: <br><span class="text-slate-500">Số đối là: ......</span></li>
+              <li><strong class="text-slate-900">Thành viên 4:</strong> Hãy vẽ một điểm biểu diễn số đối của <span class="font-bold text-slate-900">5</span> lên trục số của đội mình trên bảng.</li>
+              <li><strong class="text-slate-900">Thành viên 5:</strong> Tính tổng của hai số đối ở trên: <br><span class="font-mono text-sm font-semibold">5 + (......) = ......</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT GAME LOGIC -->
+  <script>
+    // State Variables
+    let currentTab = 'tab-intro';
+    let selectedTeamId = null;
+    let currentMemberStep = 1; // 1 to 5
+    let gameTimerInterval = null;
+    let gameSecondsElapsed = 0;
+    
+    // SVG Number line configuration
+    let currentSelectedPlotValue = null; // Stored user selection on number line
+
+    // Question Database mapped to Team and Member indices
+    const gameDatabase = {
+      1: {
+        color: 'red',
+        colorClass: 'bg-red-500',
+        title: 'ĐỘI 1 (Biệt đội Tít)',
+        tasks: {
+          1: {
+            question: "(-7) + (-2) = ?",
+            answer: -9,
+            prompt: "Thành viên 1 của Đội 1: Cộng hai số nguyên âm đầu tiên!",
+            type: "calc",
+            hint: "Quy tắc: Nhớ cộng hai phần tự nhiên lại rồi đặt dấu trừ nhé! 7 + 2 = 9, vậy kết quả là gì?"
+          },
+          2: {
+            question: "(-11) + (-7) = ?",
+            answer: -18,
+            prompt: "Thành viên 2 của Đội 1: Tiếp sức tính tổng số âm!",
+            type: "calc",
+            hint: "Tính tổng hai phần tự nhiên: 11 + 7. Kết quả mang dấu gì?"
+          },
+          3: {
+            question: "Tìm số đối của số 4?",
+            answer: -4,
+            prompt: "Thành viên 3 của Đội 1: Xác định số đối!",
+            type: "calc",
+            hint: "Số đối là số cách đều điểm gốc 0 nhưng nằm ở chiều ngược lại (bên trái)."
+          },
+          4: {
+            question: "Biểu diễn số đối của 4 lên Trục số",
+            answer: -4, // User needs to select -4 on numberline
+            prompt: "Thành viên 4 của Đội 1: Hãy bấm cắm cờ đúng vị trí của số đối trên trục số dưới đây!",
+            type: "plot",
+            hint: "Số đối của 4 chính là -4. Hãy tìm số -4 ở phía bên trái điểm 0 (gốc) 4 vạch."
+          },
+          5: {
+            question: "Tính tổng của 4 và số đối của nó",
+            answer: 0,
+            prompt: "Thành viên 5 của Đội 1: Kết thúc bằng phép tính cộng hai số đối!",
+            type: "calc",
+            hint: "Hai số đối nhau khi cộng lại sẽ như thế nào? 4 + (-4) = ?"
+          }
+        }
+      },
+      2: {
+        color: 'indigo',
+        colorClass: 'bg-indigo-500',
+        title: 'ĐỘI 2 (Biệt đội Minh)',
+        tasks: {
+          1: {
+            question: "(-8) + (-5) = ?",
+            answer: -13,
+            prompt: "Thành viên 1 của Đội 2: Mở màn giải cứu phép tính tổng!",
+            type: "calc",
+            hint: "Lấy phần số tự nhiên 8 cộng 5 rồi thêm dấu âm đằng trước kết quả."
+          },
+          2: {
+            question: "(-12) + (-48) = ?",
+            answer: -60,
+            prompt: "Thành viên 2 của Đội 2: Thử thách số lớn hơn một chút nhé!",
+            type: "calc",
+            hint: "Lấy 12 + 48 rồi đặt dấu trừ trước kết quả nhé."
+          },
+          3: {
+            question: "Tìm số đối của số -3?",
+            answer: 3,
+            prompt: "Thành viên 3 của Đội 2: Tìm số đối cực nhanh!",
+            type: "calc",
+            hint: "Số đối của một số nguyên âm là một số nguyên dương."
+          },
+          4: {
+            question: "Biểu diễn số đối của -3 lên Trục số",
+            answer: 3, // User needs to select 3 on numberline
+            prompt: "Thành viên 4 của Đội 2: Hãy nhấp cắm cờ đúng vị trí số đối của -3 trên trục số dưới đây!",
+            type: "plot",
+            hint: "Số đối của -3 chính là 3. Hãy tìm số 3 nằm cách 0 ba vạch về phía bên phải."
+          },
+          5: {
+            question: "Tính tổng của -3 và số đối của nó",
+            answer: 0,
+            prompt: "Thành viên 5 của Đội 2: Tổng của hai số đối bằng bao nhiêu?",
+            type: "calc",
+            hint: "Bất kỳ hai số đối nhau nào khi cộng lại cũng có chung một tổng cực kỳ đặc biệt!"
+          }
+        }
+      },
+      3: {
+        color: 'emerald',
+        colorClass: 'bg-emerald-500',
+        title: 'ĐỘI 3 (Biệt đội Trợ Thủ Nhí)',
+        tasks: {
+          1: {
+            question: "(-6) + (-15) = ?",
+            answer: -21,
+            prompt: "Thành viên 1 của Đội 3: Nhận trọng trách mở màn!",
+            type: "calc",
+            hint: "Thực hiện cộng phần tự nhiên: 6 + 15 rồi lấy dấu trừ phía trước."
+          },
+          2: {
+            question: "(-28) + (-37) = ?",
+            answer: -65,
+            prompt: "Thành viên 2 của Đội 3: Tăng tốc bứt phá phép cộng!",
+            type: "calc",
+            hint: "Thực hiện phép tính nháp 28 + 37 rồi đừng quên điền dấu âm đằng trước."
+          },
+          3: {
+            question: "Tìm số đối của số 5?",
+            answer: -5,
+            prompt: "Thành viên 3 của Đội 3: Chinh phục số đối!",
+            type: "calc",
+            hint: "Số đối của một số nguyên dương là một số nguyên âm tương ứng."
+          },
+          4: {
+            question: "Biểu diễn số đối của 5 lên Trục số",
+            answer: -5, // User needs to select -5 on numberline
+            prompt: "Thành viên 4 của Đội 3: Cắm cờ vị trí của số đối trên trục số dưới đây!",
+            type: "plot",
+            hint: "Số đối của 5 là -5. Hãy tìm số -5 ở bên trái điểm số 0."
+          },
+          5: {
+            question: "Tính tổng của 5 và số đối của nó",
+            answer: 0,
+            prompt: "Thành viên 5 của Đội 3: Chốt hạ tổng của hai số đối!",
+            type: "calc",
+            hint: "Lấy 5 cộng với số đối của nó là -5. Mọi cặp số đối luôn có tổng bằng..."
+          }
+        }
+      }
+    };
+
+    // Tab switcher
+    function switchTab(tabId) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+      });
+      // Show chosen tab
+      document.getElementById(tabId).classList.remove('hidden');
+      currentTab = tabId;
+
+      // Highlight active header button
+      document.getElementById('btn-home').className = "bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center";
+      document.getElementById('btn-play').className = "bg-yellow-400 hover:bg-yellow-500 text-teal-950 px-4 py-2 rounded-lg font-bold transition text-sm flex items-center shadow-sm";
+      document.getElementById('btn-teacher').className = "bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center";
+
+      if(tabId === 'tab-intro') {
+        document.getElementById('btn-home').className = "bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center shadow-sm";
+      } else if (tabId === 'tab-play') {
+        document.getElementById('btn-play').className = "bg-yellow-500 hover:bg-yellow-600 text-teal-950 px-4 py-2 rounded-lg font-bold transition text-sm flex items-center shadow-md";
+      } else if (tabId === 'tab-teacher') {
+        document.getElementById('btn-teacher').className = "bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-lg font-semibold transition text-sm flex items-center shadow-sm";
+      }
+    }
+
+    // Start playing mode
+    function startPlayMode() {
+      switchTab('tab-play');
+      document.getElementById('game-setup').classList.remove('hidden');
+      document.getElementById('game-active').classList.add('hidden');
+      document.getElementById('game-results').classList.add('hidden');
+      clearInterval(gameTimerInterval);
+    }
+
+    // Quit game safely
+    function quitGame() {
+      clearInterval(gameTimerInterval);
+      startPlayMode();
+    }
+
+    // Select Team to play
+    function selectTeam(teamId) {
+      selectedTeamId = teamId;
+      currentMemberStep = 1;
+      gameSecondsElapsed = 0;
+      currentSelectedPlotValue = null;
+      hideErrorToast();
+
+      const teamData = gameDatabase[teamId];
+
+      // Update badge UI
+      const badge = document.getElementById('team-badge');
+      badge.textContent = teamData.title;
+      badge.className = `px-4 py-1.5 rounded-full text-white font-bold text-sm ${teamData.colorClass}`;
+
+      // Reset step indicator nodes
+      updateStepNodes();
+
+      // Clear input
+      document.getElementById('calc-answer').value = '';
+
+      // Set screens
+      document.getElementById('game-setup').classList.add('hidden');
+      document.getElementById('game-active').classList.remove('hidden');
+      
+      // Load current task question
+      loadTask(1);
+
+      // Start Timer
+      document.getElementById('game-timer').textContent = "00:00";
+      clearInterval(gameTimerInterval);
+      gameTimerInterval = setInterval(() => {
+        gameSecondsElapsed++;
+        let m = Math.floor(gameSecondsElapsed / 60).toString().padStart(2, '0');
+        let s = (gameSecondsElapsed % 60).toString().padStart(2, '0');
+        document.getElementById('game-timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    // Load a specific task from active team database
+    function loadTask(step) {
+      const teamData = gameDatabase[selectedTeamId];
+      const task = teamData.tasks[step];
+
+      document.getElementById('member-badge').textContent = `${step}/5 (${getMemberName(step)})`;
+      document.getElementById('member-prompt').textContent = task.prompt;
+      document.getElementById('task-question').textContent = task.question;
+      document.getElementById('helper-text').textContent = task.hint;
+
+      // Handle UI display based on task type (Calculation or Plotting)
+      if (task.type === "calc") {
+        document.getElementById('input-container-calc').classList.remove('hidden');
+        document.getElementById('input-container-plot').classList.add('hidden');
+        document.getElementById('calc-answer').value = '';
+        document.getElementById('calc-answer').focus();
+      } else if (task.type === "plot") {
+        document.getElementById('input-container-calc').classList.add('hidden');
+        document.getElementById('input-container-plot').classList.remove('hidden');
+        
+        // Reset plotting selection
+        currentSelectedPlotValue = null;
+        document.getElementById('plot-feedback').textContent = "Hãy nhấp vào một điểm số trên trục";
+        document.getElementById('plot-feedback').className = "text-yellow-300 font-semibold text-sm mt-3";
+        document.getElementById('svg-flag').classList.add('hidden');
+
+        // Draw Interactive Numberline ticks
+        drawNumberLine();
+      }
+    }
+
+    // Helpers
+    function getMemberName(step) {
+      switch(step) {
+        case 1: return "Tính Tổng Số Âm 1";
+        case 2: return "Tính Tổng Số Âm 2";
+        case 3: return "Tìm Số Đối";
+        case 4: return "Vẽ Trục Số";
+        case 5: return "Nhận xét tổng số đối";
+        default: return "";
+      }
+    }
+
+    function updateStepNodes() {
+      for (let i = 1; i <= 5; i++) {
+        const node = document.getElementById(`node-${i}`);
+        if (i < currentMemberStep) {
+          node.className = "w-10 h-10 rounded-full border-2 border-emerald-400 bg-emerald-600 text-white flex items-center justify-center font-bold z-10 scale-105 shadow-md";
+          node.innerHTML = "✓";
+        } else if (i === currentMemberStep) {
+          node.className = "w-12 h-12 rounded-full border-4 border-yellow-400 bg-yellow-600 text-white flex items-center justify-center font-extrabold z-10 scale-110 shadow-lg animate-pulse";
+          node.innerHTML = i;
+        } else {
+          node.className = "w-10 h-10 rounded-full border-2 border-slate-600 bg-teal-950 text-slate-400 flex items-center justify-center font-bold z-10";
+          node.innerHTML = i;
+        }
+      }
+    }
+
+    // Submit user task answer
+    function submitTask() {
+      hideErrorToast();
+      const teamData = gameDatabase[selectedTeamId];
+      const task = teamData.tasks[currentMemberStep];
+      let isCorrect = false;
+
+      if (task.type === "calc") {
+        const userVal = parseInt(document.getElementById('calc-answer').value);
+        if (!isNaN(userVal) && userVal === task.answer) {
+          isCorrect = true;
+        }
+      } else if (task.type === "plot") {
+        if (currentSelectedPlotValue !== null && currentSelectedPlotValue === task.answer) {
+          isCorrect = true;
+        }
+      }
+
+      if (isCorrect) {
+        // Correct answer animation/flow
+        if (currentMemberStep < 5) {
+          currentMemberStep++;
+          updateStepNodes();
+          loadTask(currentMemberStep);
+        } else {
+          // Completed game!
+          finishGame();
+        }
+      } else {
+        // Show customized chalk-style error toast
+        showErrorToast(task.type === "plot" ? "Vị trí bạn chọn chưa chính xác! Hãy kiểm tra lại số đối của bạn." : "Kết quả tính chưa chính xác! Hãy kiểm tra lại dấu và các phép tính.");
+      }
+    }
+
+    // Show custom toast inside iframe instead of window alerts
+    function showErrorToast(message) {
+      const toast = document.getElementById('error-toast');
+      document.getElementById('error-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    function hideErrorToast() {
+      document.getElementById('error-toast').classList.add('hidden');
+    }
+
+    // Finish game
+    function finishGame() {
+      clearInterval(gameTimerInterval);
+      document.getElementById('game-active').classList.add('hidden');
+      document.getElementById('game-results').classList.remove('hidden');
+
+      const teamData = gameDatabase[selectedTeamId];
+      document.getElementById('res-team-name').textContent = teamData.title;
+      
+      let m = Math.floor(gameSecondsElapsed / 60).toString().padStart(2, '0');
+      let s = (gameSecondsElapsed % 60).toString().padStart(2, '0');
+      document.getElementById('res-time').textContent = `${m}:${s}`;
+    }
+
+    // Draw the Interactive SVG Number line
+    function drawNumberLine() {
+      const gTicks = document.getElementById('svg-ticks');
+      gTicks.innerHTML = ''; // Clear previous
+
+      // Range from -10 to 10
+      const minVal = -10;
+      const maxVal = 10;
+      const width = 540; // available space inside SVG viewBox (30 to 570)
+      const stepWidth = width / (maxVal - minVal);
+
+      for (let i = minVal; i <= maxVal; i++) {
+        const cx = 30 + (i - minVal) * stepWidth;
+        const cy = 60;
+        const isOrigin = i === 0;
+
+        // Draw tick line
+        const tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        tick.setAttribute("x1", cx);
+        tick.setAttribute("y1", isOrigin ? cy - 15 : cy - 8);
+        tick.setAttribute("x2", cx);
+        tick.setAttribute("y2", isOrigin ? cy + 15 : cy + 8);
+        tick.setAttribute("stroke", isOrigin ? "#facc15" : "#ffffff");
+        tick.setAttribute("stroke-width", isOrigin ? "3" : "1.5");
+        gTicks.appendChild(tick);
+
+        // Draw tick label (selective labels for layout neatness)
+        if (i % 2 === 0 || isOrigin) {
+          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          text.setAttribute("x", cx);
+          text.setAttribute("y", cy + 25);
+          text.setAttribute("fill", isOrigin ? "#facc15" : "#ffffff");
+          text.setAttribute("font-size", isOrigin ? "14" : "11");
+          text.setAttribute("font-family", "monospace");
+          text.setAttribute("font-weight", isOrigin ? "bold" : "normal");
+          text.setAttribute("text-anchor", "middle");
+          text.textContent = i;
+          gTicks.appendChild(text);
+        }
+
+        // Draw an invisible click target overlay circle
+        const clickArea = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        clickArea.setAttribute("cx", cx);
+        clickArea.setAttribute("cy", cy);
+        clickArea.setAttribute("r", "15");
+        clickArea.setAttribute("fill", "transparent");
+        clickArea.setAttribute("class", "cursor-pointer hover:fill-white/10");
+        clickArea.addEventListener('click', () => {
+          selectPlotValue(i, cx);
+        });
+        gTicks.appendChild(clickArea);
+      }
+    }
+
+    // Select point on Number line
+    function selectPlotValue(value, cx) {
+      currentSelectedPlotValue = value;
+      hideErrorToast();
+
+      // Show Flag at position cx
+      const flagGroup = document.getElementById('svg-flag');
+      flagGroup.classList.remove('hidden');
+      flagGroup.setAttribute("transform", `translate(${cx}, 60)`);
+
+      // Update feedback text
+      const feedback = document.getElementById('plot-feedback');
+      feedback.textContent = `Bạn đã chọn điểm số: ${value}`;
+      feedback.className = "text-yellow-400 font-extrabold text-lg mt-3";
+    }
+
+    // Initial load
+    window.onload = function() {
+      switchTab('tab-intro');
+    }
+  </script>
+</body>
+</html>
